@@ -29,162 +29,53 @@ class EmailVerificationStep extends StatelessWidget {
     required this.onCodeChanged,
   });
 
-  // Color constants
-  static const Color _primaryColor = Color(0xFF0B356A);
-  static const Color _accentColor = Color(0xFF97DAFF);
-  static const Color _backgroundColor = Color(0xFFFFFFFF);
-  static const Color _textColor = Colors.black;
-  static const Color _placeholderColor = Color(0xFF8DA4C2);
-  static const Color _codeInputBackground = Color(0xFFF8FBFF);
-  static const Color _codeBorderColor = Color(0xFFE1E8F0);
-  static const double _buttonHeight = 54.0;
-
-  /// Builds input decoration for code digits
-  InputDecoration _buildCodeInputDecoration(bool isFocused) {
-    return InputDecoration(
-      filled: true,
-      fillColor:
-          isFocused ? _accentColor.withOpacity(0.1) : _codeInputBackground,
-      contentPadding: const EdgeInsets.symmetric(vertical: 24),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(20),
-        borderSide: const BorderSide(color: _codeBorderColor, width: 2),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(20),
-        borderSide: const BorderSide(color: _codeBorderColor, width: 2),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(20),
-        borderSide: const BorderSide(color: _accentColor, width: 3),
-      ),
-      counterText: '',
-    );
-  }
-
-  /// Builds a styled button with animations
-  Widget _buildButton({
-    required String text,
-    required Color textColor,
-    required Color borderColor,
-    required VoidCallback? onPressed,
-  }) {
-    return AnimatedBuilder(
-      animation: buttonScaleAnimation,
-      builder: (context, child) {
-        return Transform.scale(
-          scale: buttonScaleAnimation.value,
-          child: Container(
-            decoration: BoxDecoration(
-              color: Colors.transparent, // Always transparent background
-              border: Border.all(color: borderColor, width: 1),
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                  color: _primaryColor.withOpacity(0.15),
-                  blurRadius: 20,
-                  offset: const Offset(0, 8),
-                ),
-              ],
-            ),
-            child: Material(
-              color: Colors.transparent,
-              child: InkWell(
-                onTap: onPressed,
-                borderRadius: BorderRadius.circular(16),
-                child: Container(
-                  height: _buttonHeight,
-                  alignment: Alignment.center,
-                  child: Text(
-                    text,
-                    style: TextStyle(
-                      fontFamily: 'Montserrat',
-                      fontWeight: FontWeight.w700,
-                      fontSize: 17,
-                      color: textColor,
-                      letterSpacing: 0.5,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    final isCodeFilled =
-        codeControllers.every((c) => c.text.isNotEmpty) && isCodeValid;
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           'Vérifiez votre email',
-          style: TextStyle(
-            fontFamily: 'Poppins',
-            fontSize: 32,
-            fontWeight: FontWeight.w800,
-            color: _textColor,
-            letterSpacing: -0.8,
-          ),
+          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.black),
         ),
-        const SizedBox(height: 18),
-        RichText(
-          text: TextSpan(
-            style: TextStyle(
-              fontFamily: 'Poppins',
-              fontSize: 17,
-              fontWeight: FontWeight.w400,
-              color: _textColor.withOpacity(0.7),
-              height: 1.6,
-            ),
-            children: [
-              const TextSpan(text: 'Nous avons envoyé un code à 4 chiffres à '),
-              TextSpan(
-                text: email,
-                style: TextStyle(
-                  fontWeight: FontWeight.w600,
-                  color: _primaryColor,
-                ),
-              ),
-            ],
-          ),
+        const SizedBox(height: 10),
+        Text(
+          'Un code a été envoyé à $email',
+          style: TextStyle(fontSize: 16, color: Colors.grey[600]),
         ),
-        const SizedBox(height: 40),
+        const SizedBox(height: 20),
         Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: List.generate(4, (index) {
-            return SizedBox(
-              width: 70,
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8.0),
               child: AnimatedBuilder(
                 animation: codeScaleAnimation,
                 builder: (context, child) {
                   return Transform.scale(
-                    scale:
-                        focusNodes[index].hasFocus
-                            ? codeScaleAnimation.value
-                            : 1.0,
-                    child: TextField(
-                      controller: codeControllers[index],
-                      focusNode: focusNodes[index],
-                      decoration: _buildCodeInputDecoration(
-                        focusNodes[index].hasFocus,
+                    scale: codeScaleAnimation.value,
+                    child: SizedBox(
+                      width: 50,
+                      child: TextFormField(
+                        controller: codeControllers[index],
+                        focusNode: focusNodes[index],
+                        decoration: InputDecoration(
+                          counterText: '',
+                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+                          filled: true,
+                          fillColor: Colors.grey[200],
+                        ),
+                        keyboardType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                          LengthLimitingTextInputFormatter(1),
+                        ],
+                        onChanged: (value) => onCodeChanged(value),
+                        textAlign: TextAlign.center,
+                        onFieldSubmitted: (_) {
+                          if (index < 3) focusNodes[index + 1].requestFocus();
+                        },
                       ),
-                      style: TextStyle(
-                        fontFamily: 'Poppins',
-                        fontSize: 24,
-                        fontWeight: FontWeight.w800,
-                        color: _textColor,
-                      ),
-                      textAlign: TextAlign.center,
-                      keyboardType: TextInputType.number,
-                      maxLength: 1,
-                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                      onChanged: (value) => onCodeChanged(value),
                     ),
                   );
                 },
@@ -192,45 +83,46 @@ class EmailVerificationStep extends StatelessWidget {
             );
           }),
         ),
-        const SizedBox(height: 32),
-        Center(
-          child:
-              timerSeconds > 0
-                  ? AnimatedBuilder(
-                    animation: timerAnimationController,
-                    builder: (context, child) {
-                      return Text(
-                        'Renvoyer le code dans ${timerSeconds}s',
-                        style: TextStyle(
-                          fontFamily: 'Poppins',
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500,
-                          color: _placeholderColor.withOpacity(
-                            0.8 + 0.2 * timerAnimationController.value,
-                          ),
-                        ),
-                      );
-                    },
-                  )
-                  : TextButton(
-                    onPressed: onResend,
-                    child: Text(
-                      'Renvoyer le code',
-                      style: TextStyle(
-                        fontFamily: 'Poppins',
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        color: _primaryColor,
+        const SizedBox(height: 20),
+        Text(
+          'Temps restant: $timerSeconds s',
+          style: TextStyle(fontSize: 16, color: Colors.grey[600]),
+        ),
+        const SizedBox(height: 10),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            AnimatedBuilder(
+              animation: buttonScaleAnimation,
+              builder: (context, child) {
+                return GestureDetector(
+                  onTap: isCodeValid ? onNext : null,
+                  child: Transform.scale(
+                    scale: buttonScaleAnimation.value,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 24),
+                      decoration: BoxDecoration(
+                        color: isCodeValid ? const Color(0xFF0B356A) : Colors.grey[300],
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: const Text(
+                        'Suivant',
+                        style: TextStyle(color: Colors.white, fontSize: 16),
                       ),
                     ),
                   ),
-        ),
-        const SizedBox(height: 298),
-        _buildButton(
-          text: 'Vérifier',
-          textColor: isCodeFilled ? _primaryColor : _placeholderColor,
-          borderColor: isCodeFilled ? _primaryColor : _placeholderColor,
-          onPressed: isCodeFilled ? onNext : null,
+                );
+              },
+            ),
+            const SizedBox(width: 10),
+            TextButton(
+              onPressed: timerSeconds == 0 ? onResend : null,
+              child: Text(
+                'Renvoyer',
+                style: TextStyle(color: timerSeconds == 0 ? Colors.blue : Colors.grey),
+              ),
+            ),
+          ],
         ),
       ],
     );

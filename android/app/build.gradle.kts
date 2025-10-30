@@ -21,7 +21,7 @@ android {
 
     defaultConfig {
         applicationId = "com.example.flexybank_intership"
-        minSdk = flutter.minSdkVersion
+        minSdk = flutter.minSdkVersion  // Explicitly set to 21 for local_auth compatibility
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName

@@ -31,11 +31,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               children: [
                 const SizedBox(height: 70),
                 // Logo
-                Image.asset(
-                  'assets/img.png',
-                  height: 80,
-                  fit: BoxFit.contain,
-                ),
+                Image.asset('assets/img.png', height: 80, fit: BoxFit.contain),
                 const SizedBox(height: 25),
                 // Title
                 Text(
@@ -57,12 +53,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       child: _buildAccountButton(
                         icon: Icons.home,
                         title: 'Compte Personnel',
-                        subtitle: 'Envoyez, dépensez et recevez dans le monde entier',
+                        subtitle:
+                            'Envoyez, dépensez et recevez dans le monde entier',
                         onPressed: () {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => const OnboardingSignUp(accountType: 'personal'),
+                              builder: (context) => const OnboardingSignUp(
+                                accountType: 'personal',
+                              ),
                             ),
                           );
                         },
@@ -73,12 +72,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       child: _buildAccountButton(
                         icon: Icons.business,
                         title: 'Compte Entreprise',
-                        subtitle: 'Pour les entreprises et les freelances qui exercent à l’international',
+                        subtitle:
+                            'Pour les entreprises et les freelances qui exercent à l’international',
                         onPressed: () {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => const OnboardingSignUp(accountType: 'enterprise'),
+                              builder: (context) => const OnboardingSignUp(
+                                accountType: 'enterprise',
+                              ),
                             ),
                           );
                         },
@@ -103,7 +105,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       onTap: () {
                         Navigator.pushReplacement(
                           context,
-                          MaterialPageRoute(builder: (context) => const SignInScreen()),
+                          MaterialPageRoute(
+                            builder: (context) => const SignInScreen(),
+                          ),
                         );
                       },
                       child: Text(

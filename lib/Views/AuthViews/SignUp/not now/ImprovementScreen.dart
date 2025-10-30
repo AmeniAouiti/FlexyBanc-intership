@@ -55,7 +55,8 @@ class _ImprovementScreenState extends State<ImprovementScreen> {
       case 'Je suis Indépendant':
         return {
           'title': 'Gérez votre activité d\'indépendant',
-          'description': 'En tant qu\'indépendant, vous avez besoin d\'outils financiers adaptés à votre situation. Un compte professionnel vous permet de séparer vos finances personnelles et professionnelles.',
+          'description':
+              'En tant qu\'indépendant, vous avez besoin d\'outils financiers adaptés à votre situation. Un compte professionnel vous permet de séparer vos finances personnelles et professionnelles.',
           'icon': Icons.person_outline,
           'benefits': [
             'Séparer vos finances personnelles et professionnelles',
@@ -69,12 +70,13 @@ class _ImprovementScreenState extends State<ImprovementScreen> {
             'Crédibilité professionnelle accrue',
             'Suivi simplifié des revenus et charges',
             'Accès à des services bancaires spécialisés',
-          ]
+          ],
         };
       case 'Entreprise de 1 à 9':
         return {
           'title': 'Solutions pour petites entreprises',
-          'description': 'Votre petite entreprise mérite des services bancaires professionnels adaptés à sa taille. Gérez facilement vos finances d\'équipe et vos opérations quotidiennes.',
+          'description':
+              'Votre petite entreprise mérite des services bancaires professionnels adaptés à sa taille. Gérez facilement vos finances d\'équipe et vos opérations quotidiennes.',
           'icon': Icons.groups_outlined,
           'benefits': [
             'Gestion multi-utilisateurs pour votre équipe',
@@ -88,12 +90,13 @@ class _ImprovementScreenState extends State<ImprovementScreen> {
             'Centraliser les dépenses professionnelles',
             'Faciliter les paiements fournisseurs',
             'Préparer la croissance de l\'entreprise',
-          ]
+          ],
         };
       case 'Entreprise de 9 à plus':
         return {
           'title': 'Solutions entreprise avancées',
-          'description': 'Votre entreprise en croissance nécessite des outils financiers robustes et évolutifs. Bénéficiez de services bancaires professionnels de niveau entreprise.',
+          'description':
+              'Votre entreprise en croissance nécessite des outils financiers robustes et évolutifs. Bénéficiez de services bancaires professionnels de niveau entreprise.',
           'icon': Icons.business_outlined,
           'benefits': [
             'Gestion avancée des comptes multiples',
@@ -107,12 +110,13 @@ class _ImprovementScreenState extends State<ImprovementScreen> {
             'Optimiser la trésorerie d\'entreprise',
             'Faciliter l\'expansion internationale',
             'Bénéficier d\'un accompagnement dédié',
-          ]
+          ],
         };
       case 'est une Association':
         return {
           'title': 'Services bancaires associatifs',
-          'description': 'Votre association a des besoins spécifiques. Bénéficiez de services bancaires adaptés au secteur associatif avec des conditions préférentielles.',
+          'description':
+              'Votre association a des besoins spécifiques. Bénéficiez de services bancaires adaptés au secteur associatif avec des conditions préférentielles.',
           'icon': Icons.volunteer_activism_outlined,
           'benefits': [
             'Comptes adaptés au statut associatif',
@@ -126,15 +130,16 @@ class _ImprovementScreenState extends State<ImprovementScreen> {
             'Faciliter la gestion des bénévoles',
             'Optimiser la collecte de fonds',
             'Bénéficier de tarifs préférentiels',
-          ]
+          ],
         };
       default:
         return {
           'title': 'Votre activité professionnelle',
-          'description': 'Chaque activité a ses spécificités. Découvrez comment un compte professionnel peut vous aider.',
+          'description':
+              'Chaque activité a ses spécificités. Découvrez comment un compte professionnel peut vous aider.',
           'icon': Icons.business_center_outlined,
           'benefits': [],
-          'reasons': []
+          'reasons': [],
         };
     }
   }
@@ -267,11 +272,7 @@ class _ImprovementScreenState extends State<ImprovementScreen> {
                 color: _accentColor.withOpacity(0.2),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(
-                content['icon'],
-                color: _primaryColor,
-                size: 24,
-              ),
+              child: Icon(content['icon'], color: _primaryColor, size: 24),
             ),
             const SizedBox(width: 16),
             Expanded(
@@ -312,7 +313,9 @@ class _ImprovementScreenState extends State<ImprovementScreen> {
           ),
           const SizedBox(height: 16),
           Wrap(
-            children: content['reasons'].map<Widget>((reason) => _buildReasonChip(reason)).toList(),
+            children: content['reasons']
+                .map<Widget>((reason) => _buildReasonChip(reason))
+                .toList(),
           ),
           const SizedBox(height: 30),
         ],
@@ -327,7 +330,9 @@ class _ImprovementScreenState extends State<ImprovementScreen> {
             ),
           ),
           const SizedBox(height: 16),
-          ...content['benefits'].map((benefit) => _buildBenefitCard(benefit, Icons.check_circle_outline)),
+          ...content['benefits'].map(
+            (benefit) => _buildBenefitCard(benefit, Icons.check_circle_outline),
+          ),
           const SizedBox(height: 30),
         ],
         if (_improvementOptions.isNotEmpty) ...[
@@ -427,7 +432,8 @@ class _ImprovementScreenState extends State<ImprovementScreen> {
               const SizedBox(height: 20),
               _buildInputField(
                 label: 'Présentez-vous brièvement',
-                hint: 'Décrivez votre activité, vos objectifs, vos besoins spécifiques...',
+                hint:
+                    'Décrivez votre activité, vos objectifs, vos besoins spécifiques...',
                 controller: _aboutYouController,
                 maxLines: 4,
                 icon: Icons.edit_outlined,

@@ -14,147 +14,71 @@ class ActivityTypeScreen extends StatelessWidget {
     required this.onBack,
   });
 
-  // Color constants
-  static const Color _primaryColor = Color(0xFF0B356A);
-  static const Color _accentColor = Color(0xFF97DAFF);
-  static const Color _backgroundColor = Color(0xFFFFFFFF);
-  static const Color _textColor = Colors.black;
-  static const Color _placeholderColor = Color(0xFF8DA4C2);
-
-  // Define activityTypes locally with only the four specified types
-  static const List<String> _activityTypes = [
-    'Je suis Indépendant',
-    'Entreprise de 1 à 9',
-    'Entreprise de 9 à plus',
-    'est une Association',
-  ];
-
-  Widget _buildActivityOption(
-      BuildContext context, {
-        required String title,
-        required IconData icon,
-        required VoidCallback onTap,
-      }) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(20),
-      margin: const EdgeInsets.only(bottom: 16),
-      decoration: BoxDecoration(
-        color: _backgroundColor,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: _accentColor.withOpacity(0.3), width: 1.5),
-        boxShadow: [
-          BoxShadow(
-            color: _accentColor.withOpacity(0.1),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(20),
-        child: Row(
-          children: [
-            Container(
-              width: 56,
-              height: 56,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    _accentColor.withOpacity(0.2),
-                    _accentColor.withOpacity(0.1),
-                  ],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: _accentColor.withOpacity(0.3), width: 1),
-              ),
-              child: Icon(
-                icon,
-                color: _primaryColor,
-                size: 28,
-              ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Text(
-                title,
-                style: TextStyle(
-                  fontFamily: 'Poppins',
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: _textColor,
-                  height: 1.3,
-                ),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                color: _accentColor.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: const Icon(
-                Icons.arrow_forward_ios,
-                color: _primaryColor,
-                size: 16,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    final Map<String, String> activityTypeMapping = {
-      'Je suis Indépendant': 'Je suis Indépendant',
-      'Entreprise de 1 à 9': 'Entreprise de 1 à 9',
-      'Entreprise de 9 à plus': 'Entreprise de 9 à plus',
-      'est une Association': 'est une Association',
-    };
+    String? selectedType;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Type d\'activité',
-          style: TextStyle(
-            fontFamily: 'Poppins',
-            fontSize: 32,
-            fontWeight: FontWeight.w800,
-            color: _textColor,
-            letterSpacing: -0.8,
-          ),
+          'Étape ${currentStep} sur $totalSteps',
+          style: TextStyle(color: Colors.grey[600], fontSize: 14),
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 20),
         Text(
-          'Sélectionnez le type d\'activité correspondant à votre profil',
-          style: TextStyle(
-            fontFamily: 'Poppins',
-            fontSize: 17,
-            fontWeight: FontWeight.w400,
-            color: _textColor.withOpacity(0.7),
-            height: 1.6,
-          ),
+          'Type d\'activité',
+          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.black),
         ),
-        const SizedBox(height: 40),
-        ..._activityTypes.map((type) => _buildActivityOption(
-          context,
-          title: activityTypeMapping[type] ?? type,
-          icon: {
-            'Je suis Indépendant': Icons.person_outline,
-            'Entreprise de 1 à 9': Icons.groups_outlined,
-            'Entreprise de 9 à plus': Icons.business_outlined,
-            'est une Association': Icons.volunteer_activism_outlined,
-          }[type] ?? Icons.business_center_outlined,
-          onTap: () => onNext(type),
-        )),
+        const SizedBox(height: 10),
+        Text(
+          'Sélectionnez le domaine d\'activité de votre entreprise.',
+          style: TextStyle(fontSize: 16, color: Colors.grey[600]),
+        ),
+        const SizedBox(height: 20),
+        DropdownButtonFormField<String>(
+          decoration: InputDecoration(
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+            filled: true,
+            fillColor: Colors.grey[200],
+          ),
+          hint: const Text('Sélectionner un domaine'),
+          items: ['Technologie', 'Commerce', 'Finance', 'Santé', 'Éducation'].map((String value) {
+            return DropdownMenuItem<String>(
+              value: value,
+              child: Text(value),
+            );
+          }).toList(),
+          onChanged: (value) {
+            selectedType = value;
+          },
+        ),
+        const SizedBox(height: 20),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            ElevatedButton(
+              onPressed: onBack,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.grey[300],
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              ),
+              child: const Text('Retour', style: TextStyle(color: Colors.black)),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                if (selectedType != null) {
+                  onNext(selectedType!);
+                }
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: selectedType != null ? const Color(0xFF0B356A) : Colors.grey[300],
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              ),
+              child: const Text('Suivant', style: TextStyle(color: Colors.white)),
+            ),
+          ],
+        ),
       ],
     );
   }
